@@ -2,6 +2,8 @@ package com.NutriVida.bd.controller;
 
 import com.NutriVida.bd.model.Profesional;
 import com.NutriVida.bd.service.ProfesionalService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,39 +12,39 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/profesionales")
+@Tag(name = "Profesionales", description = "CRUD de profesionales de nutrición")
 public class ProfesionalController {
 
     @Autowired
     private ProfesionalService profesionalService;
 
-    // GET todos los profesionales
     @GetMapping
+    @Operation(summary = "Listar todos los profesionales")
     public List<Profesional> findAll() {
         return profesionalService.findAll();
     }
 
-    // GET profesional por ID
     @GetMapping("/{id}")
+    @Operation(summary = "Obtener profesional por ID")
     public Optional<Profesional> findById(@PathVariable Long id) {
         return profesionalService.findById(id);
     }
 
-    // POST crear nuevo profesional
     @PostMapping
+    @Operation(summary = "Crear nuevo profesional")
     public Profesional save(@RequestBody Profesional profesional) {
         return profesionalService.save(profesional);
     }
 
-    // PUT actualizar profesional existente
     @PutMapping("/{id}")
+    @Operation(summary = "Actualizar profesional existente")
     public Profesional update(@PathVariable Long id, @RequestBody Profesional profesional) {
         return profesionalService.update(id, profesional);
     }
 
-    // DELETE eliminar profesional por ID
     @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar profesional por ID")
     public void deleteById(@PathVariable Long id) {
         profesionalService.deleteById(id);
     }
-
 }
