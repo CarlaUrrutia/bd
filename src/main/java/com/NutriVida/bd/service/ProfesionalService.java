@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -31,12 +32,18 @@ public class ProfesionalService {
 
     // Actualizar registro existente
     public Profesional update(Long id, Profesional profesional) {
+        if (!profesionalRepository.existsById(id)) {
+            throw new NoSuchElementException("Profesional no encontrado con id: " + id);
+        }
         profesional.setId_profesional(id);
         return profesionalRepository.save(profesional);
     }
 
     // Eliminar por ID
     public void deleteById(Long id) {
+        if (!profesionalRepository.existsById(id)) {
+            throw new NoSuchElementException("Profesional no encontrado con id: " + id);
+        }
         profesionalRepository.deleteById(id);
     }
 

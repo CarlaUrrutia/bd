@@ -1,26 +1,32 @@
 package com.NutriVida.bd.security;
 
+import com.NutriVida.bd.model.Usuario;
+import com.NutriVida.bd.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
+import java.util.Optional;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
-    // Usuario de demo en memoria. Para producción, reemplazar por consulta a BD.
-    private static final String DEMO_USER = "admin";
-    private static final String DEMO_PASS = new BCryptPasswordEncoder().encode("admin123");
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        if (!DEMO_USER.equals(username)) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByUsername(username);
+        if (usuarioOpt.isEmpty()) {
             throw new UsernameNotFoundException("Usuario no encontrado: " + username);
         }
-        return new User(DEMO_USER, DEMO_PASS, Collections.emptyList());
+        Usuario usuario = usuarioOpt.get();
+        return User.withUsername(usuario.getUsername())
+                .password(usuario.getPasswordHash())
+                .roles(usuario.getRol())
+                .build();
     }
 }

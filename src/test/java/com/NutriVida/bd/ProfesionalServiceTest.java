@@ -72,6 +72,7 @@ class ProfesionalServiceTest {
 
     @Test
     void update_actualizaProfesional() {
+        when(profesionalRepository.existsById(1L)).thenReturn(true);
         when(profesionalRepository.save(any(Profesional.class))).thenReturn(profesional);
         Profesional actualizado = profesionalService.update(1L, profesional);
         assertNotNull(actualizado);
@@ -80,6 +81,7 @@ class ProfesionalServiceTest {
 
     @Test
     void deleteById_invocaRepositorio() {
+        when(profesionalRepository.existsById(1L)).thenReturn(true);
         doNothing().when(profesionalRepository).deleteById(1L);
         profesionalService.deleteById(1L);
         verify(profesionalRepository).deleteById(1L);

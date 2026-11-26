@@ -72,6 +72,7 @@ class ServicioServiceTest {
 
     @Test
     void update_actualizaServicio() {
+        when(servicioRepository.existsById(1L)).thenReturn(true);
         when(servicioRepository.save(any(Servicio.class))).thenReturn(servicio);
         Servicio actualizado = servicioService.update(1L, servicio);
         assertNotNull(actualizado);
@@ -80,6 +81,7 @@ class ServicioServiceTest {
 
     @Test
     void deleteById_invocaRepositorio() {
+        when(servicioRepository.existsById(1L)).thenReturn(true);
         doNothing().when(servicioRepository).deleteById(1L);
         servicioService.deleteById(1L);
         verify(servicioRepository).deleteById(1L);
