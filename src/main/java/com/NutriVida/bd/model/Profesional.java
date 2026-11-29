@@ -5,6 +5,15 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Profesional — representa un nutricionista de la clínica en la base de datos.
+ *
+ * Hibernate mapea esta clase a la tabla "profesional" en MySQL.
+ *
+ * Lo usa el frontend en:
+ * - /admin → Panel pestaña Profesionales (GET/POST/PUT/DELETE /profesionales)
+ * - PanelClientes.jsx → aparece en el select "Profesional asignado"
+ */
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
@@ -13,7 +22,7 @@ import lombok.NoArgsConstructor;
 public class Profesional {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
     private Long id_profesional;
 
     @Column(name = "nombre", nullable = false)
@@ -27,5 +36,4 @@ public class Profesional {
 
     @Column(name = "email", nullable = false)
     private String email;
-
 }
