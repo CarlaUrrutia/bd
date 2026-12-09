@@ -1,5 +1,6 @@
 package com.NutriVida.bd.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -30,6 +31,7 @@ public class OrdenDetalle {
 
     // Relación muchos a uno con Orden
     // Muchos detalles pueden pertenecer a una sola orden
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "id_orden") // columna FK en la tabla orden_detalle
     private Orden orden;

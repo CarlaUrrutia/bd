@@ -73,7 +73,7 @@ class ClienteServiceTest {
 
     @Test
     void update_actualizaCliente() {
-        when(clienteRepository.existsById(1L)).thenReturn(true);
+        when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
         when(clienteRepository.save(any(Cliente.class))).thenReturn(cliente);
         Cliente actualizado = clienteService.update(1L, cliente);
         assertNotNull(actualizado);

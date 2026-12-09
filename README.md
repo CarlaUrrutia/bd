@@ -51,6 +51,9 @@ La aplicación queda disponible en `http://localhost:8080`.
 |---------|-----------|-------|
 | admin   | admin123  | ADMIN |
 | user    | user123   | USER  |
+| juan    | juan123   | USER  |
+| maria   | maria123  | USER  |
+| pedro   | pedro123  | USER  |
 
 ---
 
@@ -64,7 +67,9 @@ La aplicación queda disponible en `http://localhost:8080`.
 | POST | `/servicios` | Crear plan | ADMIN |
 | PUT | `/servicios/{id}` | Actualizar plan | ADMIN |
 | DELETE | `/servicios/{id}` | Eliminar plan | ADMIN |
-| GET | `/clientes` | Listar clientes | USER / ADMIN |
+| GET | `/clientes` | Listar clientes | ADMIN |
+| GET | `/clientes/mi-perfil` | Ver mi perfil de cliente | USER / ADMIN |
+| PUT | `/clientes/mi-perfil` | Editar mi perfil de cliente | USER / ADMIN |
 | POST | `/clientes` | Crear cliente | ADMIN |
 | PUT | `/clientes/{id}` | Actualizar cliente | ADMIN |
 | DELETE | `/clientes/{id}` | Eliminar cliente | ADMIN |
@@ -89,7 +94,7 @@ Para probar endpoints protegidos:
 1. Usar `POST /auth/login` con `{ "username": "admin", "password": "admin123" }`.
 2. Copiar el token de la respuesta.
 3. Click en el botón **Authorize** (🔒) en Swagger.
-4. Ingresar: `Bearer <token>`.
+4. Pegar **solo el token** (sin escribir `Bearer `, ya que Swagger lo agrega automáticamente).
 5. Ya se pueden ejecutar todos los endpoints.
 
 ---

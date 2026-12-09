@@ -42,6 +42,6 @@ public class Orden {
     // Relación uno a muchos con OrdenDetalle
     // CascadeType.ALL → al guardar la orden, guarda los detalles automáticamente
     // orphanRemoval → si se elimina un detalle de la lista, se elimina de la BD
-    @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<OrdenDetalle> detalles; // lista de planes incluidos en esta orden
 }

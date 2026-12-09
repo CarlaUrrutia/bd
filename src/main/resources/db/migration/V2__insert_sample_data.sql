@@ -4,9 +4,9 @@ INSERT INTO profesional (nombre, apellido, especialidad, email) VALUES
 ('Laura',  'Rodríguez', 'Nutrición Pediátrica', 'laura.rodriguez@nutrivida.com');
 
 INSERT INTO cliente (nombre, apellido, email, id_profesional) VALUES
-('Juan',  'Pérez',   'juan.perez@mail.com',   1),
-('María', 'López',   'maria.lopez@mail.com',  2),
-('Pedro', 'Sánchez', 'pedro.sanchez@mail.com', 1);
+('Juan',  'Pérez',   'juan.perez@gmail.com',   1),
+('María', 'López',   'maria.lopez@gmail.com',  2),
+('Pedro', 'Sánchez', 'pedro.sanchez@gmail.com', 1);
 
 INSERT INTO servicio (nombre, descripcion, precio) VALUES
 ('Consulta Inicial',      'Primera consulta de evaluación nutricional',    2500.00),

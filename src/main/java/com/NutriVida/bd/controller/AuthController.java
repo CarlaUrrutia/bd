@@ -92,8 +92,8 @@ public class AuthController {
     @Operation(summary = "Registro", description = "Registra un nuevo usuario con rol USER")
     public ResponseEntity<Map<String, String>> registro(@RequestBody RegistroRequest request) {
         try {
-            // Crear el usuario en MySQL con contraseña encriptada
-            usuarioService.registrar(request.getUsername(), request.getEmail(), request.getPassword());
+            // Crear el usuario y su ficha de cliente en MySQL con contraseña encriptada
+            usuarioService.registrar(request);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(Map.of("mensaje", "Usuario registrado exitosamente"));
         } catch (IllegalArgumentException e) {

@@ -5,6 +5,7 @@ import com.NutriVida.bd.service.ClienteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -68,6 +69,24 @@ public class ClienteController {
     @Operation(summary = "Actualizar cliente existente")
     public Cliente update(@PathVariable Long id, @RequestBody Cliente cliente) {
         return clienteService.update(id, cliente);
+    }
+
+    /**
+     * GET /clientes/mi-perfil — devuelve la ficha de cliente del usuario autenticado.
+     */
+    @GetMapping("/mi-perfil")
+    @Operation(summary = "Obtener perfil del cliente autenticado")
+    public Cliente getMiPerfil(Authentication authentication) {
+        return clienteService.findMiPerfil(authentication.getName());
+    }
+
+    /**
+     * PUT /clientes/mi-perfil — actualiza solo los datos propios del cliente autenticado.
+     */
+    @PutMapping("/mi-perfil")
+    @Operation(summary = "Actualizar perfil del cliente autenticado")
+    public Cliente updateMiPerfil(@RequestBody Cliente datos, Authentication authentication) {
+        return clienteService.updateMiPerfil(authentication.getName(), datos);
     }
 
     /**

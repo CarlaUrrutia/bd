@@ -67,9 +67,16 @@ public class SecurityConfig {
                 // Ver planes: público (el catálogo se muestra sin login)
                 .requestMatchers(HttpMethod.GET, "/servicios/**").permitAll()
 
-                // Ver clientes y profesionales: requiere estar logueado (USER o ADMIN)
-                .requestMatchers(HttpMethod.GET, "/clientes/**", "/profesionales/**")
+                // Ver clientes y profesionales:
+                // - Cada cliente autenticado puede consultar/editar solo SU propio perfil
+                .requestMatchers("/clientes/mi-perfil/**").hasAnyRole("USER", "ADMIN")
+
+                // - Ver profesionales: requiere estar logueado (USER o ADMIN)
+                .requestMatchers(HttpMethod.GET, "/profesionales/**")
                     .hasAnyRole("USER", "ADMIN")
+
+                // - Listar/gestionar todos los clientes: solo ADMIN por privacidad
+                .requestMatchers("/clientes/**").hasRole("ADMIN")
 
                 // Órdenes: requiere estar logueado (USER o ADMIN)
                 .requestMatchers("/ordenes/**").hasAnyRole("USER", "ADMIN")

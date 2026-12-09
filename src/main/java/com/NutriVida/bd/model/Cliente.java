@@ -36,8 +36,28 @@ public class Cliente {
     @Column(name = "email", nullable = false)
     private String email;
 
+    @Column(name = "username", unique = true)
+    private String username;
+
+    @Column(name = "rut")
+    private String rut;
+
+    @Column(name = "fecha_nacimiento")
+    private String fechaNacimiento;
+
+    @Column(name = "objetivo")
+    private String objetivo;
+
     // Clave foránea — referencia al id_profesional de la tabla profesional
     // Si es null, el cliente no tiene profesional asignado
     @Column(name = "id_profesional")
     private Long id_profesional;
+
+    public Cliente(Long id_cliente, String nombre, String apellido, String email, Long id_profesional) {
+        this.id_cliente = id_cliente;
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.email = email;
+        this.id_profesional = id_profesional;
+    }
 }
