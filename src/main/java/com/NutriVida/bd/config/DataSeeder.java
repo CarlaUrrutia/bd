@@ -26,8 +26,8 @@ import java.util.List;
  * Datos que inserta:
  * - 6 planes nutricionales en la tabla "servicio"
  * - 3 nutricionistas iniciales en la tabla "profesional"
- * - 2 usuarios (admin/admin123 y user/user123) en la tabla "usuario"
- * - 1 ficha de cliente demo vinculada al usuario "user"
+ * - 5 usuarios (admin, user, juan, maria y pedro) en la tabla "usuario"
+ * - 4 fichas de cliente demo vinculadas a user, juan, maria y pedro
  */
 @Component
 public class DataSeeder implements CommandLineRunner {

@@ -14,12 +14,13 @@ import java.util.Optional;
 /**
  * ClienteController — CRUD completo de clientes de la clínica.
  *
- * Se conecta con el frontend en PanelClientes.jsx (React).
- * El admin puede crear, ver, editar y eliminar clientes desde el Panel.
+ * Se conecta con el frontend en PanelClientes.jsx y MiPerfil.jsx (React).
+ * Los pacientes se registran por su cuenta y pueden ver/editar solo su ficha;
+ * el admin puede consultar, editar y eliminar clientes desde el Panel.
  *
  * Permisos (definidos en SecurityConfig):
- * - GET /clientes    → USER o ADMIN (requiere token)
- * - POST/PUT/DELETE  → solo ADMIN (requiere token con rol ADMIN)
+ * - GET/PUT /clientes/mi-perfil → USER o ADMIN (requiere token, solo ficha propia)
+ * - GET/POST/PUT/DELETE /clientes/** → solo ADMIN (requiere token con rol ADMIN)
  */
 @RestController
 @RequestMapping("/clientes")

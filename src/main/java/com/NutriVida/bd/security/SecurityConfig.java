@@ -55,6 +55,9 @@ public class SecurityConfig {
             // Reglas de acceso por endpoint
             .authorizeHttpRequests(auth -> auth
 
+                // Renovación de token JWT: requiere un token vigente válido
+                .requestMatchers("/auth/refresh").authenticated()
+
                 // Endpoints públicos — no requieren token
                 .requestMatchers(
                     "/auth/**",          // login y registro

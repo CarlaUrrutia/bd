@@ -1,4 +1,4 @@
-# NutriVida — Backend (Spring Boot)
+# NutriVida - Backend (Spring Boot)
 
 API REST para la plataforma de nutrición NutriVida. Desarrollada con Spring Boot 4, Spring Security (JWT) y MySQL.
 
@@ -25,7 +25,7 @@ API REST para la plataforma de nutrición NutriVida. Desarrollada con Spring Boo
    > La base de datos también se crea automáticamente al arrancar el backend gracias a `createDatabaseIfNotExist=true` en la URL de conexión.
 
 4. Las tablas se crean automáticamente al levantar la aplicación (`ddl-auto=update`).
-5. Los datos iniciales (6 planes nutricionales y 2 usuarios) se insertan automáticamente en el primer arranque.
+5. Los datos iniciales (6 planes nutricionales, 3 profesionales, 5 usuarios y 4 fichas de cliente) se insertan automáticamente en el primer arranque.
 
 ---
 
@@ -63,6 +63,7 @@ La aplicación queda disponible en `http://localhost:8080`.
 |--------|------|-------------|--------|
 | POST | `/auth/login` | Iniciar sesión, devuelve JWT | Público |
 | POST | `/auth/registro` | Registrar nuevo usuario | Público |
+| POST | `/auth/refresh` | Renovar token JWT vigente | USER / ADMIN |
 | GET | `/servicios` | Listar planes nutricionales | Público |
 | POST | `/servicios` | Crear plan | ADMIN |
 | PUT | `/servicios/{id}` | Actualizar plan | ADMIN |

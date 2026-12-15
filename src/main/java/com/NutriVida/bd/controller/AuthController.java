@@ -63,19 +63,31 @@ public class AuthController {
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
 
-        // 2. Generar el token JWT con el username como subject
+        // 2. Generar el token JWT y extraer el rol del usuario
         String token = jwtUtil.generateToken(authentication.getName());
+        String rol = extractRol(authentication);
 
-        // 3. Extraer el rol del usuario (ROLE_ADMIN → ADMIN, ROLE_USER → USER)
-        String rol = "";
+        // 3. Devolver token, username y rol al frontend
+        return new AuthResponse(token, authentication.getName(), rol);
+    }
+
+    /**
+     * Renovación de token — emite un nuevo JWT válido por 24 horas para el usuario autenticado.
+     */
+    @PostMapping("/refresh")
+    @Operation(summary = "Renovar token", description = "Genera un nuevo token JWT válido a partir de una sesión autenticada")
+    public AuthResponse refresh(Authentication authentication) {
+        String token = jwtUtil.generateToken(authentication.getName());
+        return new AuthResponse(token, authentication.getName(), extractRol(authentication));
+    }
+
+    private String extractRol(Authentication authentication) {
         for (GrantedAuthority autoridad : authentication.getAuthorities()) {
             if (autoridad.getAuthority().startsWith("ROLE_")) {
-                rol = autoridad.getAuthority().replace("ROLE_", "");
+                return autoridad.getAuthority().replace("ROLE_", "");
             }
         }
-
-        // 4. Devolver token, username y rol al frontend
-        return new AuthResponse(token, authentication.getName(), rol);
+        return "";
     }
 
     /**
